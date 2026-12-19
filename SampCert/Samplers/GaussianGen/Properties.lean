@@ -49,9 +49,8 @@ theorem DiscreteGaussianGenSample_apply (num : PNat) (den : PNat) (μ x : ℤ) :
     ext y
     rw [if_simple_GaussianGen]
   simp only [tsum_zero, add_zero]
-  congr 2
-  · simp [gauss_term_ℝ]
-  · rw [shifted_gauss_sum_0 A]
+  rw [shifted_gauss_sum_0 A]
+  simp only [gauss_term_ℝ, sub_zero]
 
 /--
 DiscreteGaussianGen has sum 1

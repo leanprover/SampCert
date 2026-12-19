@@ -443,7 +443,7 @@ lemma sv9_aboveThresh_pmf_DP (Hqs_sens : ∀ i, sensitivity (qs i) 1) HL (ε : N
       · simp
         apply div_le_div_of_nonneg_right
         · apply W
-        · apply mul_nonneg <;> simp
+        · positivity
       · apply div_le_div_of_nonneg_right
         · simp
           apply X

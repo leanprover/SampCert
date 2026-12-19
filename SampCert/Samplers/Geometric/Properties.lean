@@ -227,7 +227,8 @@ theorem geometric_preservation (fuel fuel' n : ℕ) (h1 : fuel ≥ fuel') :
         (Nat.add_right_comm n (succ fuel') 1).symm
       rw [D] at IH'
       rw [IH']
-      exact rfl
+      rw [show 1 + fuel + 2 = succ (1 + fuel + 1) from rfl, show fuel + 2 = succ (fuel + 1) from rfl,
+        geometric_succ_false, geometric_succ_false]
 
 /--
 Truncations of ``probGeometric`` ending in a ``false`` state do not change given more fuel.

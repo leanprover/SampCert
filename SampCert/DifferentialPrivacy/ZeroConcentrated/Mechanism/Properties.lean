@@ -99,11 +99,9 @@ theorem privNoisedQuery_zCDPBound (query : List T → ℤ) (Δ ε₁ ε₂ : ℕ
 lemma discrete_gaussian_shift {σ : ℝ} (h : σ ≠ 0) (μ : ℝ) (τ x : ℤ) :
   discrete_gaussian σ μ (x - τ) = discrete_gaussian σ (μ + τ) (x) := by
   simp [discrete_gaussian]
-  congr 1
-  · simp [gauss_term_ℝ]
-    congr 3
-    ring_nf
-  · rw [shifted_gauss_sum h]
+  rw [← shifted_gauss_sum h]
+  simp only [gauss_term_ℝ]
+  ring_nf
 
 /--
 privNoisedQuery preserves absolute continuity between neighbours
