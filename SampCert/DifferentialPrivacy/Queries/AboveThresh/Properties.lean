@@ -1712,7 +1712,6 @@ lemma sv7_sv8_cond_eq (qs :  sv_query sv_T) (T : ℤ) (τ : ℤ) (l : List sv_T)
     simp [sv6_cond_rec, sv4_aboveThreshC, sv1_aboveThreshC, sv1_threshold, sv1_noise, List.length]
     simp [sv8_G, sv8_sum]
     congr 1
-    exact (Bool.decide_coe _).symm
   · next vi_1 rest IH =>
     intro vi init
     have IH' := IH vi_1 (init ++ [vi])
