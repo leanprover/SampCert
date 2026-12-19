@@ -237,10 +237,7 @@ theorem fiberwisation (p : T → ENNReal) (f : T → V) :
   rw [← ENNReal.tsum_fiberwise p f]
   have A : ∀ x, f ⁻¹' {x} = { a | x = f a } := by
     intro x
-    simp [Set.preimage]
-    rw [Set.ext_iff]
-    simp
-    intro y
+    ext y
     exact eq_comm
   conv =>
     left

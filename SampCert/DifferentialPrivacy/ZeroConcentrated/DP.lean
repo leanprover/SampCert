@@ -1424,6 +1424,10 @@ lemma lemma_step_2 (Hy : 0 ≤ y) (Hyx : y < x) (H : t x y ≤ Real.tanh (x * y 
   · linarith
   · linarith
 
+-- Since Mathlib v4.36.0, `apply` would otherwise unfold these to `(Complex.tanh ↑x).re` etc.
+-- while unifying, and the resulting goals no longer match the `Real` lemmas used below.
+attribute [local irreducible] Real.tanh Real.sinh Real.cosh
+
 lemma Differentiable.differentiable_tanh :  Differentiable ℝ Real.tanh := by
   conv =>
     enter [2, y]

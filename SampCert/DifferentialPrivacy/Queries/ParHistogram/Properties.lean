@@ -29,6 +29,26 @@ variable (B : Bins T numBins)
 
 variable (ε₁ ε₂ : ℕ+) (ε : NNReal)
 
+-- One-step unfoldings of `privParNoisedHistogramAux`, proved by `rfl`.
+-- Generating its equation lemmas (as `unfold` and `simp` do) times out.
+lemma privParNoisedHistogramAux_zero (Hn : 0 < (numBins : ℕ)) :
+    privParNoisedHistogramAux numBins B ε₁ ε₂ 0 Hn =
+      privPostProcess
+        (privParCompose
+          (privParNoisedBinCount numBins B ε₁ ε₂ ⟨0, Hn⟩)
+          (privConst (emptyHistogram numBins B))
+          (B.bin · = ⟨0, Hn⟩))
+        (fun z => setCount numBins B z.2 ⟨0, Hn⟩ z.1) := rfl
+
+lemma privParNoisedHistogramAux_succ (n : ℕ) (Hn : n + 1 < (numBins : ℕ)) :
+    privParNoisedHistogramAux numBins B ε₁ ε₂ (n + 1) Hn =
+      privPostProcess
+        (privParCompose
+          (privParNoisedBinCount numBins B ε₁ ε₂ ⟨n + 1, Hn⟩)
+          (privParNoisedHistogramAux numBins B ε₁ ε₂ n (Nat.lt_of_succ_lt Hn))
+          (B.bin · = ⟨n + 1, Hn⟩))
+        (fun z => setCount numBins B z.2 ⟨n + 1, Hn⟩ z.1) := rfl
+
 /--
 DP bound for a noised bin count
 -/
@@ -42,7 +62,7 @@ lemma privParNoisedBinCount_DP (HN_bin : dpn.noise_priv ε₁ ε₂ ε) (b : Fin
 lemma privParNoisedHistogramAux_DP (HN_bin : dpn.noise_priv ε₁ ε₂ ε) (n : ℕ) (Hn : n < numBins) :
     dps.prop (privParNoisedHistogramAux numBins B ε₁ ε₂ n Hn) ε := by
   induction n
-  · unfold privParNoisedHistogramAux
+  · rw [privParNoisedHistogramAux_zero]
     simp
     apply dps.postprocess_prop
     apply (@DPPar.prop_par _ _ _ _ _ _ ε 0)
@@ -55,7 +75,7 @@ lemma privParNoisedHistogramAux_DP (HN_bin : dpn.noise_priv ε₁ ε₂ ε) (n :
     · apply dps.const_prop
       rfl
   · rename_i _ IH
-    simp [privParNoisedHistogramAux]
+    rw [privParNoisedHistogramAux_succ]
     apply dps.postprocess_prop
     apply DPPar.prop_par ?arithmetic
     · apply privParNoisedBinCount_DP

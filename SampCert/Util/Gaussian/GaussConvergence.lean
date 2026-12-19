@@ -19,10 +19,9 @@ The Gaussian function is summable over the nonnegative integers.
 @[simp]
 theorem gauss_convergence_nat_pos {σ : ℝ} (h : σ ≠ 0) (μ : ℝ) :
   Summable fun (n : ℕ) => (gauss_term_ℝ σ μ) n := by
-  have A := @summable_int_iff_summable_nat_and_neg_add_zero ℝ _ _ _ _ (fun (n : ℤ) => (gauss_term_ℝ σ μ) n)
-  replace A := A.1 (summable_gauss_term' h μ)
-  cases A
-  simpa only
+  have A := (summable_int_iff_summable_nat_and_neg_add_zero.1 (summable_gauss_term' h μ)).1
+  simp only [Int.cast_natCast] at A
+  exact A
 
 /--
 The Gaussian function is summable over the negative integers.

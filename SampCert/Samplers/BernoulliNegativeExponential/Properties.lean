@@ -336,7 +336,8 @@ theorem BernoulliExpNegSampleUnitAux_preservation (num : ℕ) (den : ℕ+) (fuel
         rfl
       rw [E] at IH'
       rw [IH']
-      exact rfl
+      rw [show 1 + fuel + 2 = succ (1 + fuel + 1) from rfl, show fuel + 2 = succ (fuel + 1) from rfl,
+        BernoulliExpNegSampleUnitAux_succ_false, BernoulliExpNegSampleUnitAux_succ_false]
 
 @[simp]
 theorem BernoulliExpNegSampleUnitAux_preservation' (num : ℕ) (den : ℕ+) (n m : ℕ) (wf : num ≤ den) (h1 : m > 1) (h2 : n ≥ m) :
@@ -606,11 +607,7 @@ theorem mass'_series_exp (γ : ENNReal) (h : γ ≠ ⊤) :
       rw [ENNReal.toReal_inv]
       simp
       rw [← division_def]
-    conv =>
-      left
-      change ((λ x : ℝ => ∑' (a : ℕ), x ^ a / ↑a !) (ENNReal.toReal γ))
-    rw [← @NormedSpace.exp_eq_tsum_div ℝ]
-    rw [← Real.exp_eq_exp_ℝ]
+    rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
   · intro a
     apply mass'_neq_top _ _ h
 
@@ -683,12 +680,7 @@ theorem mass'_series_exp' (γ : ENNReal) (h : γ ≠ ⊤) :
         rw [ENNReal.toReal_inv]
         simp
         rw [← division_def]
-      conv =>
-        left
-        right
-        change ((λ x : ℝ => ∑' (a : ℕ), x ^ a / ↑a !) (ENNReal.toReal γ))
-      rw [← @NormedSpace.exp_eq_tsum_div ℝ]
-      rw [← Real.exp_eq_exp_ℝ]
+      rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
     · intro a
       apply mass'_neq_top _ _ h
   · apply mass'_series_converges _ h

@@ -46,7 +46,7 @@ theorem DiscreteLaplaceGenSample_sum (num : PNat) (den : PNat) (μ : ℤ) : HasS
     exact SetCoe.ext H
   · simp
     intro z HZ
-    exists (z - μ)
+    refine ⟨z - μ, ?_⟩
     simp
     apply HZ
   · simp

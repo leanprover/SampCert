@@ -211,8 +211,7 @@ theorem Renyi_divergence_bound {σ : ℝ} (h : σ ≠ 0) (μ : ℤ) (α : ℝ) (
         right
         rw [← Int.cast_zero]
       apply sum_gauss_term_pos h
-    have G : _ ↔ _ := div_le_one (a := (∑' (x : ℤ), rexp (-(↑x - α * ↑μ) ^ 2 / (2 * σ^2)))) (b := (∑' (x : ℤ), rexp (-(↑x - 0) ^ 2 / (2 * σ^2)))) X
-    replace G := G.2 F
+    have G := (div_le_one X).2 F
     clear X F
     conv =>
       right
@@ -305,7 +304,7 @@ lemma SG_Renyi_shift {σ : ℝ} (h : σ ≠ 0) (α : ℝ) (μ ν τ : ℤ) :
   RenyiDivergence' (fun (x : ℤ) => (gauss_term_ℝ σ μ) x / ∑' x : ℤ, (gauss_term_ℝ σ μ) x) (fun (x : ℤ) => (gauss_term_ℝ σ ν) x / ∑' x : ℤ, (gauss_term_ℝ σ ν) x) α
     = RenyiDivergence' (fun (x : ℤ) => (gauss_term_ℝ σ ((μ + τ) : ℤ)) x / ∑' x : ℤ, (gauss_term_ℝ σ ((μ + τ) : ℤ)) x) (fun (x : ℤ) => (gauss_term_ℝ σ ((ν + τ) : ℤ)) x / ∑' x : ℤ, (gauss_term_ℝ σ ((ν + τ) : ℤ)) x) α := by
   unfold RenyiDivergence'
-  congr 2
+  refine congrArg (fun t => 1 / (α - 1) * Real.log t) ?_
   conv =>
     left
     arg 1
@@ -322,7 +321,7 @@ lemma SG_Renyi_shift {σ : ℝ} (h : σ ≠ 0) (α : ℝ) (μ ν τ : ℤ) :
   rw [tsum_mul_right]
   rw [shifted_gauss_sum_0 h]
   rw [shifted_gauss_sum_0 h]
-  congr 1
+  refine congrArg (· * _) ?_
 
   -- re-indexing
 

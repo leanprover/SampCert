@@ -476,7 +476,8 @@ theorem privPostPocess_DP_pre {nq : List T → PMF U} (HNorm : ∀ l, HasSum (nq
                  l₁ l₂ ?GNorm1 ?GNorm2 ?Gac ?Gnz HN
     case TC =>
       apply inhabited_of_nonempty
-      exact Set.Nonempty.to_subtype x_witness
+      obtain ⟨x, hx⟩ := x_witness
+      exact ⟨⟨x, hx⟩⟩
     case GNorm1 =>
       rw [<- HasSum.tsum_eq (HNorm l₁)]
       have HSup4 : Function.support (fun u => nq l₁ u) ⊆ { u | nq l₁ u ≠ 0 } := by simp [Function.support]
