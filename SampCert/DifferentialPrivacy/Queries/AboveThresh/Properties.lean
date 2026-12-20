@@ -354,8 +354,6 @@ lemma sv1_loop_ub (qs : sv_query sv_T) (T τ : ℤ) (ε₁ ε₂ : ℕ+) (l : Li
         apply add_le_add
         · simp
         · simp
-          intros
-          aesop
       case G6 =>
         rw [ENNReal.tsum_comm]
         simp_rw [ENNReal.tsum_mul_left]
@@ -845,9 +843,6 @@ lemma sv4_presample_eval (ε₁ ε₂ : ℕ+) (n : ℕ) (s : { l : List ℤ // L
       rw [add_comm]
     congr 1
     · simp
-      intro a a_1 _ Hneq Heq1 Heq2
-      exfalso
-      exact (Hneq Heq2.symm) Heq1.symm
     simp
     rw [IH _ ?G1]
     case G1 => linarith

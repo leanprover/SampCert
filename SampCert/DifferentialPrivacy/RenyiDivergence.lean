@@ -360,8 +360,8 @@ lemma Renyi_Jensen_f_MemLp [MeasurableSpace T] [MeasurableSingletonClass T] [Cou
   have HRJf_nt := Renyi_Jensen_div_ne_top p q H Hspecial
   have hp_ne_zero : ENNReal.ofReal α ≠ 0 := by simp; linarith
   have hp_ne_top : ENNReal.ofReal α ≠ ⊤ := by simp
-  rw [memLp_iff]
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_ne_top]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp_ne_zero]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp_ne_zero hp_ne_top]
   rw [toReal_ofReal (le_of_lt (lt_trans zero_lt_one h))]
   apply ENNReal.rpow_lt_top_of_nonneg (by positivity)
   rw [MeasureTheory.lintegral_countable']
