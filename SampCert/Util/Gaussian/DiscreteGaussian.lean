@@ -214,7 +214,7 @@ theorem poisson_gauss_term {σ : ℝ} (h : σ ≠ 0) (x : ℝ) :
   have D : (1 : ℝ) < 2 := one_lt_two
   have X := Real.tsum_eq_tsum_fourier_of_rpow_decay
     (f := ((gauss_term_ℂ σ 0 : ℝ → ℂ))) (gauss_term_ℂ σ 0).continuous_toFun D B C x
-  rw [← X]
+  exact X
 
 /--
 Fourier transform for ``gauss_term`` is summable.

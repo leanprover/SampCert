@@ -128,7 +128,7 @@ theorem sum_gauss_term_bound {σ : ℝ} (h : σ ≠ 0) (μ : ℝ) :
       apply tsum_congr
       intro n
       rw [show ((0 : ℝ) : UnitAddCircle) = 0 from by push_cast; rfl]
-      simp [fourier_eval_zero n]
+      simp [_root_.fourier, AddCircle.fourier_eval_zero n]
     exact X'.symm
 
   have I : (∑' (n : ℤ), ((gauss_term_ℂ σ 0) n : ℂ)) = ((∑' (n : ℤ), (gauss_term_ℝ σ 0) n : ℝ) : ℂ) := by

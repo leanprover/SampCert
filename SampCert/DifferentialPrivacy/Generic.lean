@@ -100,11 +100,7 @@ lemma privParCompose_eval xu xv :
       rw [<- add_zero (_ * _)]
     congr
     simp
-    intro _ H1 H2
-    exfalso; apply H2 ▸ H1; rfl
   · simp
-    intro _ H1 H2
-    exfalso; apply H2 ▸ H1; rfl
 
 
 end privParComp

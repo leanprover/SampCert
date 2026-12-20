@@ -3,12 +3,14 @@ open Lake DSL System
 
 package «sampcert» where
   testDriver := "test"
+  -- SampCert's files do not use the module system, while Mathlib's do.
+  allowNonModules := true
 
 require «doc-gen4» from git
-  "https://github.com/leanprover/doc-gen4" @ "v4.36.0"
+  "https://github.com/leanprover/doc-gen4" @ "v4.37.1"
 
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git" @ "v4.36.0"
+  "https://github.com/leanprover-community/mathlib4.git" @ "v4.37.1"
 
 target ffi.o (pkg : NPackage __name__) : FilePath := do
   let oFile := pkg.buildDir / "ffi.o"

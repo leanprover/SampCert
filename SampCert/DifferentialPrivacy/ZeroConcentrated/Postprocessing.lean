@@ -150,10 +150,9 @@ theorem privPostPocess_DP_pre_reduct {U : Type} [m2 : MeasurableSpace U] [count 
   case h => apply h1
   case H =>
     simp [AbsCts]
-    intro v Hv i vEq
+    intro v Hv
     apply Habs
-    apply Hv
-    apply vEq
+    exact Hv v rfl
   simp
   rw [RenyiDivergenceExpectation (fun x => nq l₁ x) (fun x => nq l₂ x) h1 Habs]
 
